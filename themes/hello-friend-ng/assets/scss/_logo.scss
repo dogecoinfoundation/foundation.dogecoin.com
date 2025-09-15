@@ -1,78 +1,97 @@
-.logo {
-  color: #ffffff;
+.logo-container {
   display: flex;
-  text-decoration: none;
-  font-weight: bold;
-  font-display: auto;
-
-  .logo-coin {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .logo-doge {
-    @media #{$media-size-phone} {
-      max-width: 150px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  margin-left: 5px;
+  
+  // Container for the flipping icons
+  .logo-flipper {
+    perspective: 1000px;
+    position: relative;
+    height: 47px;
+    width: 47px;
+    
+    &__card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: flip 10s infinite;
     }
-  }
-
-  &.coin {
-    .logo-doge {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .logo-coin {
-      opacity: 1;
-      width: auto;
-      height: auto;
-      @media #{$media-size-phone} {
-        max-width: 150px;
+    
+    &__face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      
+      &--front {
+        transform: rotateY(0deg);
+      }
+      
+      &--back {
+        transform: rotateY(180deg);
       }
     }
-
   }
-
-  img {
-    transition: opacity .2s ease-in;
-  }
-
-  &__mark {
-    margin-right: 5px;
-  }
-
-  &__text {
-    font-size: 1.125rem;
-  }
-
-  &__cursor {
-    display: inline-block;
-    width: 10px;
-    height: 1rem;
-    background: #fe5186;
-    margin-left: 5px;
-    border-radius: 1px;
-    animation: cursor 1s infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &__cursor {
-      animation: none;
+  
+  .logo-text {
+    height: 36px;
+    
+    img {
+      height: 100%;
+      width: auto;
+      display: block;
     }
   }
-
+  
+  @media #{$media-size-phone} {
+    gap: 5px;
+    padding: 3px 0;
+    margin-left: 5px;
+    
+    .logo-flipper {
+      height: 31px;
+      width: 31px;
+    }
+    
+    .logo-text {
+      height: 24px;
+      max-width: 115px;
+    }
+  }
 }
 
-@keyframes cursor {
-  0% {
-    opacity: 0;
+// 3D Flip animation
+@keyframes flip {
+  0%, 45% {
+    transform: rotateY(0deg);
   }
-  50% {
-    opacity: 1;
+  50%, 95% {
+    transform: rotateY(180deg);
   }
   100% {
-    opacity: 0;
+    transform: rotateY(360deg);
+  }
+}
+
+// Respect reduced motion preferences
+@media (prefers-reduced-motion: reduce) {
+  .logo-flipper__card {
+    animation: none;
+    
+    .logo-flipper__face--back {
+      display: none;
+    }
   }
 }
