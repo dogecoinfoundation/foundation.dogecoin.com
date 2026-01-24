@@ -54,7 +54,7 @@ Puede leer acerca de los principios rectores de la Fundación en [El Manifiesto 
 
 <div class="company">
 Fundación Dogecoin operando como <b>Much Wow Ltd</b> y
-<b>MadeUpNumbers Ltd</b>, Compañias registradas en EInglaterra y Gales<br/>
+<b>MadeUpNumbers Ltd</b>, Compañías registradas en Inglaterra y Gales<br/>
 Números de compañía: 13726736 y 13602061<br/>
 Dirección registrada: C/O Dac Beachcroft Llp, 25 Walbrook, London, United Kingdom, EC4N 8AF
 </div>
